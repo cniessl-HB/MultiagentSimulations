@@ -115,13 +115,14 @@ PROVIDED_NEXT_AVAILABLE_KEY = {
     "additionalProperties": False,
 }
 
+PACK_PUSH_RESC_REQUEST = "push_resource"
 PUSH_RESC_REQUEST = {
     "type": "object:",
     "properties": {
-        "packet_type": {"type": "string"},
-        "packet_id": {"type": "string"},
-        "resource_key": {"type": "string"},
-        "total_fragments": {"type": "integer"},
+        "packet_type": {"type": "string", "default": PACK_PUSH_RESC_REQUEST},
+        "packet_id": {"type": "string", "default": ""},
+        "resource_key": {"type": "string", "default": ""},
+        "total_fragments": {"type": "integer", "default": -1},
     },
     "required": ["packet_type", "packet_id", "resource_key", "total_fragments"],
     "additionalProperties": False,
@@ -150,7 +151,7 @@ def get_dist_schema_dict() -> dict:
         PACK_TYPE_PEER_NETWORK_INFO: PEER_NETWORK_INFO,
         PACK_FIND_NEXT_AVAILABLE_KEY: FIND_NEXT_AVAILABLE_KEY,
         PACK_PROVIDED_NEXT_AVAILABLE_KEY: PROVIDED_NEXT_AVAILABLE_KEY,
-        "push_resource": PUSH_RESC_REQUEST,
+        PACK_PUSH_RESC_REQUEST: PUSH_RESC_REQUEST,
         "ready_to_receive": READY_TO_REC_RESC,
     }
     return decode_dict
