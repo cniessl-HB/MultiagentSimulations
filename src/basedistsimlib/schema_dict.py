@@ -128,13 +128,14 @@ PUSH_RESC_REQUEST = {
     "additionalProperties": False,
 }
 
+PACK_READY_TO_REC_RESC = "ready_to_receive"
 READY_TO_REC_RESC = {
     "type": "object:",
     "properties": {
-        "packet_type": {"type": "string"},
-        "packet_id": {"type": "string"},
-        "resource_key": {"type": "string"},
-        "push_packet_id": {"type": "string"},
+        "packet_type": {"type": "string", "default": PACK_READY_TO_REC_RESC},
+        "packet_id": {"type": "string", "default": ""},
+        "resource_key": {"type": "string", "default": ""},
+        "push_packet_id": {"type": "string", "default": ""},
     },
     "required": ["packet_type", "packet_id", "resource_key", "push_packet_id"],
     "additionalProperties": False,
@@ -152,6 +153,6 @@ def get_dist_schema_dict() -> dict:
         PACK_FIND_NEXT_AVAILABLE_KEY: FIND_NEXT_AVAILABLE_KEY,
         PACK_PROVIDED_NEXT_AVAILABLE_KEY: PROVIDED_NEXT_AVAILABLE_KEY,
         PACK_PUSH_RESC_REQUEST: PUSH_RESC_REQUEST,
-        "ready_to_receive": READY_TO_REC_RESC,
+        PACK_READY_TO_REC_RESC: READY_TO_REC_RESC,
     }
     return decode_dict
