@@ -10,6 +10,8 @@ import threading
 import uuid
 from collections import deque
 from enum import Enum
+from jsonschema_default import create_from
+from uuid import UUID4
 
 from dist_schemas import packet_scanner
 from schema_dict import PEER_NETWORK_INFO, GET_PEER_NETWORK_INFO, PACK_TYPE_PEER_NETWORK_INFO
@@ -55,7 +57,8 @@ class init_task(ncm_task):
         packet_type = input_json["packet_type"]
         if packet_type != PACK_TYPE_PEER_NETWORK_INFO:
             # Set outbound packet to request PEER_NETWORK_INFO
-            self._outbound_packet = GET_PEER_NETWORK_INFO
+            self._outbound_packet = create_from(GET_PEER_NETWORK_INFO)
+            self._outbound_packet["packet_id"] = UUID4()
             # TODO: Setup outbound packet
             return False
         else:
