@@ -109,6 +109,7 @@ class dist_sort_table:
 
     def _check_standby_peers(self):
         for peer_network_manager in self._standby_peers:
+            if peer_network_manager.
         
     
     def _check_connected_peers(self):
