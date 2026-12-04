@@ -21,13 +21,16 @@ class ncm_task:
         self,
         task_name_root: str,
         task_state: ncm_state,
+        parent: Any,
     ):
         self._task_name_root = task_name_root
+        self._parent = parent
         self._uuid = uuid.uuid4()
         self._full_task_name = self._task_name_root + "_" + str(self._uuid)
         self._task_state = task_state
         self._completion_notifier = threading.Event()
         self._outbound_packet = None
+        self._completed_data = None
 
     def get_full_task_name(self):
         return self._full_task_name
@@ -36,24 +39,29 @@ class ncm_task:
         ret_packet = self._outbound_packet
         self._outbound_packet = None
         return ret_packet
+    
+    def get_result(self):
+        return self._completed_data
 
     def handle_input(self, input_json) -> bool:
         raise NotImplementedError
 
 class init_task(ncm_task):
     
-    def __init__(self):
-        self._super(self, "peer_connect", ncm_state.NEED_CONNECTION_INFO)
+    def __init__(self, parent):
+        self._super(self, "peer_connect", ncm_state.NEED_CONNECTION_INFO, parent)
     
     def handle_input(self, input_json) -> bool:
         packet_type = input_json["packet_type"]
+        
         if packet_type != PACK_TYPE_PEER_NETWORK_INFO:
             # Set outbound packet to request PEER_NETWORK_INFO
             self._outbound_packet = create_from(GET_PEER_NETWORK_INFO)
             self._outbound_packet["packet_id"] = self._uuid
-            # TODO: Setup outbound packet
             return False
         else:
             # TODO: provide means to pass up peer info to ncm to distributed table
+            # Also add accessors to parent information for packet identification
             self._task_state = ncm_state.SUCCESS
+            self._completed_data = input_json
             return True
