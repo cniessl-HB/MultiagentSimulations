@@ -20,9 +20,10 @@ class network_call_manager:
     MAX_PACK_SIZE = 4096
     MAX_QUEUE_SIZE = 64
 
-    def __init__(self, io_socket, addr):
+    def __init__(self, io_socket, addr, parent):
 
         # Operation variables
+        self._parent = parent
         self._task_manager_mutex = threading.Lock()
         self._shutdown_notifier = threading.Event()
         self._is_running: bool = False
@@ -40,9 +41,8 @@ class network_call_manager:
         # IO Socket variables
         self._io_socket = io_socket
         self._packet_scanner = packet_scanner()
+        self._my_addr = addr
         
-        # Additional variables
-        self.addr = addr
 
     def get_queue_size(self) -> int:
         with self._task_manager_mutex:
@@ -59,7 +59,7 @@ class network_call_manager:
         # Add communication initialization as outstanding
         # task upon start-up.
         with self._task_manager_mutex:
-            new_init_task = init_task()
+            new_init_task = init_task(self._parent)
             self.outstanding_tasks["peer_connect"] = new_init_task
         
         self._is_running = True

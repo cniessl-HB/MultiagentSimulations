@@ -36,7 +36,7 @@ class dist_sort_table:
         self._parent_object = parent_object
 
     def _accept_connection(self, client_sock, addr):
-        new_network_manager = network_call_manager(client_sock, addr)
+        new_network_manager = network_call_manager(client_sock, addr, self)
         net_network_manager.start()
         self._standby_peers.append(new_network_manager)
 
