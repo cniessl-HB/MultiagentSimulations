@@ -59,9 +59,10 @@ class init_task(ncm_task):
             self._outbound_packet = create_from(GET_PEER_NETWORK_INFO)
             self._outbound_packet["packet_id"] = self._uuid
             return False
-        else:
-            # TODO: provide means to pass up peer info to ncm to distributed table
-            # Also add accessors to parent information for packet identification
+        
+        target_peer = input_json["target_peer_id"]
+        if target_peer == -1:
             self._task_state = ncm_state.SUCCESS
             self._completed_data = input_json
             return True
+
