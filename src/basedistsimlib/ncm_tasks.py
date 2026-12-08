@@ -62,17 +62,20 @@ class init_task(ncm_task):
             return False
         
         target_peer = input_json["target_peer_id"]
+        response_uuid = input_json["packet_id"]
         if target_peer != -1:
             self._task_state = ncm_state.SEND_ACK_NOWAIT
             self._completed_data = input_json
             self._outbound_packet = create_from(ACK_PACKET)
-            self._outbound_packet[""] = "" # TODO finish this
+            self._outbound_packet["packet_id"] = self._uuid
+            self._outbound_packet["acked_packet_id"] = response_uuid
             return True
                 
     def handle_input(self, input_json) -> bool:
         if input_json is not None:
             return self._handle_packet(input_json)
         else:
+            # TODO: Check internal state here.
             raise NotImplementedError
         packet_type = input_json["packet_type"]
         
