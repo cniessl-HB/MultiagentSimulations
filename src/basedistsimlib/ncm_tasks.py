@@ -51,9 +51,10 @@ class ncm_task:
 class init_task(ncm_task):
     
     def __init__(self, parent):
-        self._super(self, "peer_connect", ncm_state.NEED_CONNECTION_INFO, parent)
+        super.__init__("peer_connect", ncm_state.NEED_CONNECTION_INFO, parent)
     
     def _handle_packet(self, input_json) -> bool:
+        packet_type = input_json["packet_type"]
         if packet_type != PACK_TYPE_PEER_NETWORK_INFO:
             # Set outbound packet to request PEER_NETWORK_INFO
             self._outbound_packet = create_from(GET_PEER_NETWORK_INFO)
@@ -70,14 +71,19 @@ class init_task(ncm_task):
             self._outbound_packet["packet_id"] = self._uuid
             self._outbound_packet["acked_packet_id"] = response_uuid
             return True
-                
+    
+    def get_outbound_packet(self):
+        ret_packet = super.get_outbound_packet()
+        if self._task_state == ncm_state.SEND_ACK_NOWAIT:
+            self._task_state = ncm_state.SUCCESS
+        return ret_packet
+    
     def handle_input(self, input_json) -> bool:
         if input_json is not None:
             return self._handle_packet(input_json)
-        else:
-            # TODO: Check internal state here.
+        if self._task_state == ncm_state.SEND_ACK_NOWAIT:
             raise NotImplementedError
-        packet_type = input_json["packet_type"]
+
         
         
 
