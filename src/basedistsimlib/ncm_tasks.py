@@ -6,6 +6,8 @@ Copyright 2026 - Christopher T Niessl
 See LICENSE.txt for usage.
 """
 
+import schema_dict
+
 class ncm_state(Enum):
     
     NEED_CONNECTION_INFO = 0
@@ -37,6 +39,9 @@ class ncm_task:
     def get_full_task_name(self):
         return self._full_task_name
 
+    def _gen_packet(self, pack_type: str, dict_fields):
+        raise NotImplementedError
+
     def get_outbound_packet(self):
         ret_packet = self._outbound_packet
         self._outbound_packet = None
@@ -55,9 +60,9 @@ class init_task(ncm_task):
     
     def _handle_packet(self, input_json) -> bool:
         packet_type = input_json["packet_type"]
-        if packet_type != PACK_TYPE_PEER_NETWORK_INFO:
+        if packet_type != schema_dict.PACK_TYPE_PEER_NETWORK_INFO:
             # Set outbound packet to request PEER_NETWORK_INFO
-            self._outbound_packet = create_from(GET_PEER_NETWORK_INFO)
+            self._outbound_packet = create_from(schema_dict.GET_PEER_NETWORK_INFO)
             self._outbound_packet["packet_id"] = self._uuid
             self._task_state = ncm_state(EXPECTING_RESPONSE)
             return False
@@ -67,7 +72,7 @@ class init_task(ncm_task):
         if target_peer != -1:
             self._task_state = ncm_state.SEND_ACK_NOWAIT
             self._completed_data = input_json
-            self._outbound_packet = create_from(ACK_PACKET)
+            self._outbound_packet = create_from(schema_dict.ACK_PACKET)
             self._outbound_packet["packet_id"] = self._uuid
             self._outbound_packet["acked_packet_id"] = response_uuid
             return True
