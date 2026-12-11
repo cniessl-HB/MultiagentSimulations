@@ -39,8 +39,12 @@ class ncm_task:
     def get_full_task_name(self):
         return self._full_task_name
 
-    def _gen_packet(self, pack_type: str, dict_fields):
-        raise NotImplementedError
+    def _gen_packet(self, pack_type: str, dict_fields: dict) -> None:
+        if self._outbound_packet != None:
+            raise OverwriteError # TODO: Implement this error
+        self._outbound_packet = create_from(pack_type)
+        for key in dict_fields:
+            self._outbound_packet[key] = dict_fields[key]
 
     def get_outbound_packet(self):
         ret_packet = self._outbound_packet
@@ -62,8 +66,8 @@ class init_task(ncm_task):
         packet_type = input_json["packet_type"]
         if packet_type != schema_dict.PACK_TYPE_PEER_NETWORK_INFO:
             # Set outbound packet to request PEER_NETWORK_INFO
-            self._outbound_packet = create_from(schema_dict.GET_PEER_NETWORK_INFO)
-            self._outbound_packet["packet_id"] = self._uuid
+            self._gen_packet(schema_dict.GET_PEER_NETWORK_INFO,
+                             {"packet_id": self._uuid})
             self._task_state = ncm_state(EXPECTING_RESPONSE)
             return False
         
@@ -72,10 +76,12 @@ class init_task(ncm_task):
         if target_peer != -1:
             self._task_state = ncm_state.SEND_ACK_NOWAIT
             self._completed_data = input_json
-            self._outbound_packet = create_from(schema_dict.ACK_PACKET)
-            self._outbound_packet["packet_id"] = self._uuid
-            self._outbound_packet["acked_packet_id"] = response_uuid
+            self._gen_packet(schema_dict.ACK_PACKET,
+                             {"packet_id": self.uuid, "acked_packet_id": response_uuid})
             return True
+        
+        #TODO: Handle improper target_peer case
+        raise NotImplementedError
     
     def get_outbound_packet(self):
         ret_packet = super.get_outbound_packet()
