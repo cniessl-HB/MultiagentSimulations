@@ -7,6 +7,7 @@ See LICENSE.txt for usage.
 """
 
 import schema_dict
+from dist_exceptions import OverwriteOutPacketError
 
 class ncm_state(Enum):
     
@@ -41,7 +42,7 @@ class ncm_task:
 
     def _gen_packet(self, pack_type: str, dict_fields: dict) -> None:
         if self._outbound_packet != None:
-            raise OverwriteError # TODO: Implement this error
+            raise OverwriteOutPacketError
         self._outbound_packet = create_from(pack_type)
         for key in dict_fields:
             self._outbound_packet[key] = dict_fields[key]
