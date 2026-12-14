@@ -17,6 +17,7 @@ class ncm_state(Enum):
     IDLE = 1
     EXPECTING_RESPONSE = 2
     SEND_ACK_NOWAIT = 3
+    RETRY_GET_INFO = 4
     
     
     FAILED = 99
@@ -58,6 +59,9 @@ class ncm_task:
         self._task_state_entry_time = datetime.now()
         self._task_state = new_state
 
+    def get_time_in_state(self):
+        return datetime.now() - self._task_state_entry_time
+
     def get_full_task_name(self):
         return self._full_task_name
 
@@ -73,6 +77,8 @@ class ncm_task:
         raise NotImplementedError
 
 class init_task(ncm_task):
+    
+    _WAIT_RESEND_TIME = timedelta(seconds=3)
     
     def __init__(self, parent):
         super.__init__("peer_connect", ncm_state.NEED_CONNECTION_INFO, parent)
@@ -100,14 +106,19 @@ class init_task(ncm_task):
     
     def get_outbound_packet(self):
         ret_packet = super.get_outbound_packet()
-        if self._task_state == ncm_state.SEND_ACK_NOWAIT:
-            self._task_state = ncm_state.SUCCESS
+        if self._task_state == ncm_state(SEND_ACK_NOWAIT):
+            self._transition_state(ncm_state(SUCCESS))
         return ret_packet
     
     def handle_input(self, input_json) -> bool:
         if input_json is not None:
             return self._handle_packet(input_json)
-        if self._task_state == ncm_state(EXPECTING_RESPONSE)
+        if self._task_state == ncm_state(EXPECTING_RESPONSE):
+            if self.get_time_in_state() >= self._WAIT_RESEND_TIME:
+                self._transition_state(ncm_state(RETRY_GET_INFO))
+        elif self._task_staet == ncm_state(RETRY_GET_INFO):
+            raise NotImplementedError
+        return False
 
         
         
