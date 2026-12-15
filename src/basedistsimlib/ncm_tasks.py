@@ -79,9 +79,11 @@ class ncm_task:
 class init_task(ncm_task):
     
     _WAIT_RESEND_TIME = timedelta(seconds=3)
+    _MAX_RETRIES_ALLOWED = 3
     
     def __init__(self, parent):
         super.__init__("peer_connect", ncm_state.NEED_CONNECTION_INFO, parent)
+        self._num_retries = 0
     
     def _handle_packet(self, input_json) -> bool:
         packet_type = input_json["packet_type"]
@@ -113,11 +115,15 @@ class init_task(ncm_task):
     def handle_input(self, input_json) -> bool:
         if input_json is not None:
             return self._handle_packet(input_json)
-        if self._task_state == ncm_state(EXPECTING_RESPONSE):
+        if self._task_state == ncm_state(NEED_CONNECTION_INFO):
+            raise NotImplementedError
+        elif self._task_state == ncm_state(EXPECTING_RESPONSE):
             if self.get_time_in_state() >= self._WAIT_RESEND_TIME:
                 self._transition_state(ncm_state(RETRY_GET_INFO))
         elif self._task_staet == ncm_state(RETRY_GET_INFO):
-            raise NotImplementedError
+            self._num_retries += 1
+            if self._num_retries < self._MAX_RETRIES_ALLOWED:
+                raise NotImplementedError
         return False
 
         
