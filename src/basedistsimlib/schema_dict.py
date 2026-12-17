@@ -18,6 +18,18 @@ ACK_PACKET = {
     "additionalProperties": False,
 }
 
+PACK_TYPE_NACK_PACKET = "nack_packet"
+ACK_PACKET = {
+    "type": "object:",
+    "properties": {
+        "packet_type": {"type": "string", "default": PACK_TYPE_NACK_PACKET},
+        "packet_id": {"type": "string", "default": ""},
+        "nacked_packet_id": {"type": "string", "default": ""},
+    },
+    "required": ["packet_type", "packet_id", "nacked_packet_id"],
+    "additionalProperties": False,
+}
+
 PACK_GET_RESC_AT_KEY = "get_resource"
 GET_RESC_AT_KEY = {
     "type": "object:",
@@ -145,6 +157,7 @@ READY_TO_REC_RESC = {
 def get_dist_schema_dict() -> dict:
     decode_dict = {
         PACK_TYPE_ACK_PACKET: ACK_PACKET,
+        PACK_TYPE_NACK_PACKET: NACK_PACKET,
         PACK_GET_RESC_AT_KEY: GET_RESC_AT_KEY,
         PACK_RESC_TO_PEER: PASS_RESC_TO_PEER,
         PACK_REREQUEST_MISSING_FRAGMENT: REREQUEST_MISSING_FRAGMENT,

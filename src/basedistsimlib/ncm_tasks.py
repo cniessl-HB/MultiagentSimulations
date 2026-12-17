@@ -111,7 +111,7 @@ class init_task(ncm_task):
         if self._task_state == ncm_state(SEND_ACK_NOWAIT):
             self._transition_state(ncm_state(SUCCESS))
         if self._task_state == ncm_state(RETRY_GET_INFO):
-            self._transition_statet(EXPECTING_RESPONSE)
+            self._transition_statet(ncm_state(EXPECTING_RESPONSE))
         return ret_packet
     
     def handle_input(self, input_json) -> bool:
