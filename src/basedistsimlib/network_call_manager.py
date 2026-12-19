@@ -7,14 +7,10 @@ See LICENSE.txt for usage.
 """
 
 import threading
-import uuid
 from collections import deque
-from enum import Enum
-from jsonschema_default import create_from
-from uuid import UUID4
 
 from dist_schemas import packet_scanner
-from schema_dict import PEER_NETWORK_INFO, GET_PEER_NETWORK_INFO, PACK_TYPE_PEER_NETWORK_INFO
+
 
 class network_call_manager:
     MAX_PACK_SIZE = 4096

@@ -11,6 +11,7 @@ from datetime import datetime
 import schema_dict
 from dist_exceptions import OverwriteOutPacketError
 
+
 class ncm_state(Enum):
     
     NEED_CONNECTION_INFO = 0
@@ -75,7 +76,4 @@ class ncm_task:
 
     def handle_input(self, input_json) -> bool:
         raise NotImplementedError
-
-        
-        
 
