@@ -19,7 +19,7 @@ ACK_PACKET = {
 }
 
 PACK_TYPE_NACK_PACKET = "nack_packet"
-ACK_PACKET = {
+NACK_PACKET = {
     "type": "object:",
     "properties": {
         "packet_type": {"type": "string", "default": PACK_TYPE_NACK_PACKET},
