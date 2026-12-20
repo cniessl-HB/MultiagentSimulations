@@ -8,7 +8,6 @@ See LICENSE.txt for usage.
 
 from datetime import datetime
 
-import schema_dict
 from dist_exceptions import OverwriteOutPacketError
 
 

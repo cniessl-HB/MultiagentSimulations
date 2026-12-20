@@ -12,7 +12,7 @@ class init_task(ncm_task):
     _MAX_RETRIES_ALLOWED = 3
     
     def __init__(self, parent):
-        super.__init__("peer_connect", ncm_state.NEED_CONNECTION_INFO, parent)
+        super().__init__("peer_connect", ncm_state.NEED_CONNECTION_INFO, parent)
         self._num_retries = 0
     
     def _handle_peer_network_info(self, input_json) -> bool:
@@ -42,7 +42,7 @@ class init_task(ncm_task):
         """
         
     def get_outbound_packet(self):
-        ret_packet = super.get_outbound_packet()
+        ret_packet = super().get_outbound_packet()
         if self._task_state == ncm_state(SEND_ACK_NOWAIT):
             self._transition_state(ncm_state(SUCCESS))
         if self._task_state == ncm_state(RETRY_GET_INFO):
