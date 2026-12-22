@@ -43,7 +43,7 @@ GET_RESC_AT_KEY = {
     "additionalProperties": False,
 }
 
-PACK_RESC_TO_PEER = "pass_resource"
+PACK_PASS_RESC_TO_PEER = "pass_resource"
 PASS_RESC_TO_PEER = {
     "type": "object:",
     "properties": {
@@ -159,7 +159,7 @@ def get_dist_schema_dict() -> dict:
         PACK_TYPE_ACK_PACKET: ACK_PACKET,
         PACK_TYPE_NACK_PACKET: NACK_PACKET,
         PACK_GET_RESC_AT_KEY: GET_RESC_AT_KEY,
-        PACK_RESC_TO_PEER: PASS_RESC_TO_PEER,
+        PACK_PASS_RESC_TO_PEER: PASS_RESC_TO_PEER,
         PACK_REREQUEST_MISSING_FRAGMENT: REREQUEST_MISSING_FRAGMENT,
         PACK_TYPE_GET_PEER_NETWORK_INFO : GET_PEER_NETWORK_INFO,
         PACK_TYPE_PEER_NETWORK_INFO: PEER_NETWORK_INFO,
