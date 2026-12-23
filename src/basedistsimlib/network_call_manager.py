@@ -10,6 +10,7 @@ import threading
 from collections import deque
 
 from dist_schemas import packet_scanner
+from init_task import init_task
 
 
 class network_call_manager:
@@ -82,7 +83,7 @@ class network_call_manager:
             procced_packet = self._inbound_packet_queue.popleft()
         target_task_id = procced_packet["packet_id"]
         if target_task_id in self._outstanding_tasks:
-            task_to_add_data = task_to_add_data[target_task]
+            task_to_add_data = task_to_add_data[target_task_id]
             move_to_flagged = task_to_add_data.handle_input(procced_packet)
         if move_to_flagged:
             with self._task_manager_mutex:
