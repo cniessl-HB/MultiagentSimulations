@@ -52,8 +52,8 @@ class ncm_task:
         if self._outbound_packet != None:
             raise OverwriteOutPacketError
         self._outbound_packet = create_from(pack_type)
-        for key in dict_fields:
-            self._outbound_packet[key] = dict_fields[key]
+        for key, val in dict_fields.items():
+            self._outbound_packet[key] = val
     
     def _transition_state(self, new_state) -> None:
         self._task_state_entry_time = datetime.now()
