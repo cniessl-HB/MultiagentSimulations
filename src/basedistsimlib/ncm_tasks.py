@@ -48,7 +48,16 @@ class ncm_task:
         self._outbound_packet = None
         self._completed_data = None
 
-    def _gen_packet(self, pack_type: str, dict_fields: dict) -> None:
+    def _populate_defaults(schema: dict) -> dict:
+    result = {}
+    for key, prop in schema.get("properties", {}).items():
+        if "default" in prop:
+            result[key] = prop["default"]
+        elif prop.get("type") == "object":
+            result[key] = populate_defaults(prop)
+    return result
+
+    def _gen_packet(self, pack_type: dict, dict_fields: dict) -> None:
         if self._outbound_packet != None:
             raise OverwriteOutPacketError
         self._outbound_packet = create_from(pack_type)
