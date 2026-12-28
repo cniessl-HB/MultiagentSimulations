@@ -6,8 +6,9 @@ Copyright 2026 - Christopher T Niessl
 See LICENSE.txt for usage.
 """
 
-from basesimlib.base_masim_types import some_action_stub, some_agent, some_log, some_sim
 from dist_exceptions.DuplicateAgentError import DuplicateAgentError
+
+from basesimlib.base_masim_types import some_action_stub, some_agent, some_log, some_sim
 
 
 class dist_sim_client(some_sim):

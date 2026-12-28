@@ -30,8 +30,9 @@ def test_history_same_step_ordering() -> None:
 
     fake_log_entry_first = base_log_entry(sim_name, agent_name, 0, "Earliest Log")
     fake_log_entry_second = base_log_entry(sim_name, agent_name, 0, "Earliest Log")
-    same_is_equal = fake_log_entry_first == fake_log_entry_first
-    two_in_order_not_equal = fake_log_entry_first != fake_log_entry_second
+    pointer_to_first = fake_log_entry_first
+    same_is_equal = (pointer_to_first == fake_log_entry_first)
+    two_in_order_not_equal = (fake_log_entry_first != fake_log_entry_second)
     assert same_is_equal
     assert two_in_order_not_equal
 
