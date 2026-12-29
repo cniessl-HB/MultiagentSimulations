@@ -235,5 +235,5 @@ def test_sim_filter_duplicate_history() -> None:
         elem_key = elem.get_uuid()
         num_enc = dup_check_dict.get(elem_key, 0)
         dup_check_dict[elem_key] = num_enc + 1
-    for elem in dup_check_dict:
-        assert dup_check_dict[elem] == 1
+    for entry in dup_check_dict.values():
+        assert entry == 1
