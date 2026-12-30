@@ -103,8 +103,8 @@ class base_simulation(some_sim):
     def cleanup(self) -> None:
         """Remove deactivated agents from the simulation."""
         selected_for_removal = []
-        for agent_key in self.active_agents.keys():
-            target_agent = self.active_agents[agent_key]
+        for agent_key, agent_info in self.active_agents.items():
+            target_agent = agent_info
             if not target_agent.is_active():
                 selected_for_removal.append(agent_key)
         for agent_key in selected_for_removal:
