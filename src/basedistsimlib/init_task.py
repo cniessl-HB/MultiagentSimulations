@@ -7,7 +7,7 @@ See LICENSE.txt for usage.
 """
 
 from ncm_tasks import ncm_state
-from schema_dict import RETRY_GET_INFO
+from schema_dict import EXPECTING_RESPONSE, RETRY_GET_INFO
 
 
 class init_task(ncm_task):
