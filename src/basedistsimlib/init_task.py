@@ -6,6 +6,10 @@ Copyright 2026 - Christopher T Niessl
 See LICENSE.txt for usage.
 """
 
+from ncm_tasks import ncm_state
+from schema_dict import RETRY_GET_INFO
+
+
 class init_task(ncm_task):
     
     _WAIT_RESEND_TIME = timedelta(seconds=3)
